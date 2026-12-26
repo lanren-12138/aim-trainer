@@ -1,0 +1,11 @@
+{
+  "name": "aim-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "练枪小游戏 Aim Trainer - 纯前端、零依赖",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/"
+  }
+}
