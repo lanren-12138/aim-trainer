@@ -3,13 +3,172 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aim Trainer · 练枪</title>
+    <meta name="theme-color" content="#0c0e11" />
+    <link rel="icon" href="data:," />
+    <title>Aim Trainer · 练枪训练场</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <div id="app">
-      <p>骨架占位：游戏界面由 Codex 实现。</p>
-    </div>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="logo" viewBox="0 0 40 40">
+        <path d="M20 0v12m0 16v12M0 20h12m16 0h12" stroke-width="4"/>
+        <circle cx="20" cy="20" r="15" stroke-width="3"/>
+        <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="gear" viewBox="0 0 24 24">
+        <path d="m10 2-.8 2.4-2 .9-2.5-.5-2.1 3.6L4.3 10v4l-1.7 1.6 2.1 3.6 2.5-.5 2 .9L10 22h4l.8-2.4 2-.9 2.5.5 2.1-3.6-1.7-1.6v-4l1.7-1.6-2.1-3.6-2.5.5-2-.9L14 2Z"/>
+        <circle cx="12" cy="12" r="3.5"/>
+      </symbol>
+      <symbol id="history" viewBox="0 0 24 24">
+        <path d="M3 4v5h5M3 9a9.3 9.3 0 1 1 .5 7M12 7v5l3 2"/>
+      </symbol>
+      <symbol id="sound-on" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+      </symbol>
+      <symbol id="sound-off" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>
+      </symbol>
+      <symbol id="timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/>
+      </symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/>
+        <circle cx="12" cy="12" r="1.8" stroke="none" fill="currentColor"/>
+      </symbol>
+      <symbol id="trophy" viewBox="0 0 24 24">
+        <path d="M6 3h12v6c0 9-12 9-12 0zM6 5H2c0 5 2 7 5 7m11-7h4q0 7-5 7m-5 4v4m-5 1h10"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="mouse" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 11h14M12 2v9"/><path d="M5 11V9q0-7 7-7v9Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    </svg>
+
+    <main id="menu">
+      <header>
+        <div class="wrap nav">
+          <div class="brand" aria-label="Aim Trainer"><svg><use href="#logo"/></svg>AIM<span>TRAINER</span></div>
+          <nav>
+            <button id="open-history"><svg><use href="#history"/></svg>训练记录</button>
+            <button id="open-settings"><svg><use href="#gear"/></svg>设置</button>
+          </nav>
+        </div>
+      </header>
+
+      <div class="wrap lobby">
+        <div class="section-title">
+          <h1>选择训练模式</h1>
+          <div class="instructions"><svg><use href="#mouse"/></svg>左键射击 <kbd>ESC</kbd> 暂停</div>
+        </div>
+        <div id="modes" role="group" aria-label="训练模式">
+          <button data-mode="static" aria-pressed="true">
+            <canvas aria-hidden="true"></canvas>
+            <span class="code">01 <i></i> STATIC</span>
+            <strong>静态靶</strong>
+            <span class="description">随机位置刷新，练习精准定位</span>
+            <span class="best"><svg><use href="#trophy"/></svg>历史最佳<b>0</b></span>
+          </button>
+          <button data-mode="grid" aria-pressed="false">
+            <canvas aria-hidden="true"></canvas>
+            <span class="code">02 <i></i> GRID</span>
+            <strong>网格靶</strong>
+            <span class="description">固定网格切换，练习快速转移</span>
+            <span class="best"><svg><use href="#trophy"/></svg>历史最佳<b>0</b></span>
+          </button>
+          <button data-mode="moving" aria-pressed="false">
+            <canvas aria-hidden="true"></canvas>
+            <span class="code">03 <i></i> MOVING</span>
+            <strong>移动靶</strong>
+            <span class="description">持续移动反弹，练习跟枪追踪</span>
+            <span class="best"><svg><use href="#trophy"/></svg>历史最佳<b>0</b></span>
+          </button>
+        </div>
+        <div class="actions">
+          <div class="summary">
+            <button id="duration"><svg><use href="#timer"/></svg>时长<b></b></button>
+            <button id="size"><svg><use href="#target"/></svg>靶子大小<b></b></button>
+            <button id="sound"><svg><use href="#sound-on"/></svg>音效<b></b></button>
+          </div>
+          <button class="primary" id="start"><svg><use href="#play"/></svg>开始训练</button>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <div class="section-title">
+          <h2 id="settings-title">训练设置</h2>
+          <button aria-label="关闭"><svg><use href="#close"/></svg></button>
+        </div>
+        <fieldset>
+          <legend>训练时长</legend>
+          <div class="choices">
+            <label><input type="radio" name="duration" value="30"/>30 秒</label>
+            <label><input type="radio" name="duration" value="60"/>60 秒</label>
+            <label><input type="radio" name="duration" value="120"/>120 秒</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>靶子大小</legend>
+          <div class="choices">
+            <label><input type="radio" name="targetSize" value="small"/>小</label>
+            <label><input type="radio" name="targetSize" value="medium"/>中</label>
+            <label><input type="radio" name="targetSize" value="large"/>大</label>
+          </div>
+        </fieldset>
+        <label class="switch">游戏音效<input type="checkbox" name="sound" role="switch"/></label>
+        <button class="primary">完成</button>
+      </form>
+    </dialog>
+    <dialog id="records" aria-labelledby="records-title">
+      <form method="dialog" class="section-title">
+        <h2 id="records-title">训练记录 <small>最近 10 局</small></h2>
+        <button aria-label="关闭"><svg><use href="#close"/></svg></button>
+      </form>
+      <table>
+        <thead><tr><th>模式</th><th>得分</th><th>命中率</th><th>训练时间</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty">暂无记录，完成训练后可在这里查看成绩</p>
+    </dialog>
+
+    <main id="arena" hidden>
+      <div id="hud">
+        <strong id="mode-name"></strong>
+        <div>剩余时间<b id="time"></b></div>
+        <div>得分<b id="score"></b></div>
+        <div>连击<b><span id="combo"></span> <small id="multiplier"></small></b></div>
+        <div>命中率<b id="accuracy"></b></div>
+        <button id="pause" aria-label="暂停"><svg><use href="#pause-icon"/></svg><kbd>ESC</kbd></button>
+        <div id="progress"></div>
+      </div>
+      <div id="field">
+        <canvas id="range" aria-label="射击区，左键射击"></canvas>
+        <strong id="countdown" role="status"></strong>
+      </div>
+    </main>
+    <dialog id="paused" aria-labelledby="pause-title">
+      <h2 id="pause-title">训练暂停</h2>
+      <p>每击 100 分，每 5 连击增加 0.5 倍，最高 3 倍。脱靶后连击清零。</p>
+      <button id="resume" class="primary"><svg><use href="#play"/></svg>继续训练</button>
+      <button id="quit" class="secondary">退出本局</button>
+    </dialog>
+    <dialog id="results" aria-labelledby="result-title">
+      <h2 id="result-title">训练完成</h2>
+      <div id="result-mode"></div>
+      <strong id="final-score"></strong>
+      <div id="best-result"></div>
+      <dl>
+        <div><dt>命中 / 射击</dt><dd id="hits"></dd></div>
+        <div><dt>命中率</dt><dd id="final-accuracy"></dd></div>
+        <div><dt>平均反应时间</dt><dd id="reaction"></dd></div>
+        <div><dt>最高连击</dt><dd id="max-combo"></dd></div>
+      </dl>
+      <button class="primary" id="again">再来一局</button>
+      <button class="secondary" id="home">返回主菜单</button>
+    </dialog>
     <script type="module" src="./src/game.js"></script>
   </body>
 </html>
