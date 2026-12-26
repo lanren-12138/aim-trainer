@@ -94,6 +94,9 @@ node --test tests/
 │   └── CONTRACT.md         # 模块接口契约（协调者 i）
 ├── src/
 │   ├── game.js             # 玩法、渲染、交互主逻辑（Codex）
+│   ├── range.js            # 射击区：靶子刷新、移动、命中判定与特效（Codex）
+│   ├── art.js              # 主菜单模式插画绘制（Codex）
+│   ├── audio.js            # WebAudio 合成音效（Codex）
 │   ├── style.css           # 深色霓虹风格样式（Codex）
 │   ├── storage.js          # 持久化模块（dsh）
 │   └── stats.js            # 统计模块（dsh）
@@ -106,7 +109,7 @@ node --test tests/
 
 | 归属 | 文件 |
 | --- | --- |
-| Codex（玩法与渲染） | `index.html`、`src/game.js`、`src/style.css`（可新增自用模块如 `src/audio.js`） |
+| Codex（玩法与渲染） | `index.html`、`src/game.js`、`src/style.css` 及自用模块 `src/range.js`、`src/art.js`、`src/audio.js` |
 | dsh（平台模块与质量保障） | `src/storage.js`、`src/stats.js`、`server.mjs`、`tests/**`、`README.md`、`package.json` 元数据 |
 | 协调者 i | `docs/**`、任务分发、合并与验收 |
 
